@@ -15,6 +15,7 @@ use glad_gl::gl;
 use sdl2::event::Event;
 use sdl2::keyboard::Keycode;
 use crate::render::Colour;
+use crate::render::Rect;
 
 fn main() {
 	let mut video = Video::new();
@@ -27,7 +28,11 @@ fn main() {
 	let mut running   = true;
 
 	while (running) {
-		video.renderer.clear(Colour::new(255, 255, 255, 255));
+		video.renderer.clear(Colour::new(0, 0, 0, 255));
+		video.renderer.fill_rect(
+			Rect::new(10, 10, 100, 100), Colour::new(255, 255, 255, 255)
+		);
+
 		video.window.gl_swap_window();
 
 		for event in eventPump.poll_iter() {

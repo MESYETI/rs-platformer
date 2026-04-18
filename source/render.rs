@@ -21,6 +21,19 @@ macro_rules! call {
 	}
 }
 
+pub struct Rect {
+	x: u32,
+	y: u32,
+	w: u32,
+	h: u32
+}
+
+impl Rect {
+	pub fn new(x: u32, y: u32, w: u32, h: u32) -> Rect {
+		return Rect {x: x, y: y, w: w, h: h};
+	}
+}
+
 pub struct Colour {
 	r: u8,
 	g: u8,
@@ -124,5 +137,21 @@ impl Renderer {
 	pub fn update_view_size(&mut self, viewWidth: u32, viewHeight: u32) {
 		self.viewWidth  = viewWidth;
 		self.viewHeight = viewHeight;
+	}
+
+	pub fn fill_rect(&mut self, rect: Rect, colour: Colour) {
+		let c = colour.as_floats();
+
+		unsafe {
+			call!(gl::Disable(gl::TEXTURE_2D));
+			gl::Begin(gl::TRIANGLE_STRIP);
+			gl::Color4f(c[0], c[1], c[2], c[3]);
+			gl::Vertex2i(rect.x as i32,            rect.y as i32);
+			gl::Vertex2i((rect.x + rect.w) as i32, rect.y as i32);
+			gl::Vertex2i((rect.x + rect.w) as i32, (rect.y + rect.h) as i32);
+			gl::Vertex2i(rect.x as i32,            (rect.y + rect.h) as i32);
+			call!(gl::End());
+			call!(gl::Enable(gl::TEXTURE_2D));
+		}
 	}
 }
